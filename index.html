@@ -127,6 +127,7 @@ save = async function(){
   for(const p of products){
    const {error}=await sb.from("products").upsert({id:p.id,pharmacy_id:PHARMACY_ID,name:p.name,category:p.category,sale_price:p.price,purchase_price:p.cost,minimum_stock:p.min,active:true,updated_at:new Date().toISOString()});
    if(error)throw error;
+   if(p.lotIds?.length>1){const {error:delLots}=await sb.from("product_lots").delete().in("id",p.lotIds.slice(1));if(delLots)throw delLots;}
    let lotId=p.lotIds?.[0]||crypto.randomUUID();
    const {error:lotErr}=await sb.from("product_lots").upsert({id:lotId,pharmacy_id:PHARMACY_ID,product_id:p.id,lot_number:"LOTE-INICIAL",expires_on:p.expiry||null,quantity:p.qty});
    if(lotErr)throw lotErr;

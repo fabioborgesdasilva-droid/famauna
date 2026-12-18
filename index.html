@@ -152,8 +152,10 @@ save = async function(){
    }
   }
   for(const c of customers){
-   const {error}=await sb.from("customers").upsert({id:c.id,pharmacy_id:PHARMACY_ID,name:c.name,phone:c.phone||null,email:c.email||null});
-   if(error)throw error;
+   const payload={pharmacy_id:PHARMACY_ID,name:c.name,phone:c.phone||null,email:c.email||null};
+   if(c.id)payload.id=c.id;
+   const {data,error}=await sb.from("customers").upsert(payload).select("id").single();
+   if(error)throw error;c.id=data.id;
   }
   renderAll();
  }catch(err){console.error(err);alert("Não foi possível salvar no banco. Confira sua permissão e tente novamente.");await loadDatabase()}

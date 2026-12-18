@@ -127,11 +127,29 @@ save = async function(){
   for(const p of products){
    const {error}=await sb.from("products").upsert({id:p.id,pharmacy_id:PHARMACY_ID,name:p.name,category:p.category,sale_price:p.price,purchase_price:p.cost,minimum_stock:p.min,active:true,updated_at:new Date().toISOString()});
    if(error)throw error;
-   if(p.lotIds?.length>1){const {error:delLots}=await sb.from("product_lots").delete().in("id",p.lotIds.slice(1));if(delLots)throw delLots;}
-   let lotId=p.lotIds?.[0]||crypto.randomUUID();
-   const {error:lotErr}=await sb.from("product_lots").upsert({id:lotId,pharmacy_id:PHARMACY_ID,product_id:p.id,lot_number:"LOTE-INICIAL",expires_on:p.expiry||null,quantity:p.qty});
-   if(lotErr)throw lotErr;
-   p.lotIds=[lotId];
+   const {data:{user}}=await sb.auth.getUser();
+   if(p.lotIds?.length>1){
+    const {data:lots,error:lotsErr}=await sb.from("product_lots").select("*").in("id",p.lotIds).order("expires_on");
+    if(lotsErr)throw lotsErr;
+    let delta=p.qty-lots.reduce((sum,l)=>sum+l.quantity,0);
+    if(delta>0){
+     const lot=lots[0],next=lot.quantity+delta;
+     const {error:e}=await sb.from("product_lots").update({quantity:next}).eq("id",lot.id);if(e)throw e;
+     const {error:m}=await sb.from("stock_movements").insert({pharmacy_id:PHARMACY_ID,product_id:p.id,lot_id:lot.id,user_id:user.id,movement_type:"adjustment",quantity_delta:delta,reason:"Ajuste de estoque pelo cadastro"});if(m)throw m;
+    }else if(delta<0){
+     let remove=-delta;
+     for(const lot of lots){if(remove<=0)break;const take=Math.min(remove,lot.quantity);if(take){const {error:e}=await sb.from("product_lots").update({quantity:lot.quantity-take}).eq("id",lot.id);if(e)throw e;const {error:m}=await sb.from("stock_movements").insert({pharmacy_id:PHARMACY_ID,product_id:p.id,lot_id:lot.id,user_id:user.id,movement_type:"adjustment",quantity_delta:-take,reason:"Ajuste de estoque pelo cadastro"});if(m)throw m;remove-=take;}}
+     if(remove>0)throw new Error("Não foi possível ajustar o estoque.");
+    }
+   }else{
+    let lotId=p.lotIds?.[0]||crypto.randomUUID();
+    const {data:oldLot}=await sb.from("product_lots").select("quantity").eq("id",lotId).maybeSingle();
+    const {error:lotErr}=await sb.from("product_lots").upsert({id:lotId,pharmacy_id:PHARMACY_ID,product_id:p.id,lot_number:"LOTE-INICIAL",expires_on:p.expiry||null,quantity:p.qty});
+    if(lotErr)throw lotErr;
+    const delta=p.qty-(oldLot?.quantity||0);
+    if(delta!==0){const {error:m}=await sb.from("stock_movements").insert({pharmacy_id:PHARMACY_ID,product_id:p.id,lot_id:lotId,user_id:user.id,movement_type:"adjustment",quantity_delta:delta,reason:"Ajuste de estoque pelo cadastro"});if(m)throw m;}
+    p.lotIds=[lotId];
+   }
   }
   for(const c of customers){
    const {error}=await sb.from("customers").upsert({id:c.id,pharmacy_id:PHARMACY_ID,name:c.name,phone:c.phone||null,email:c.email||null});

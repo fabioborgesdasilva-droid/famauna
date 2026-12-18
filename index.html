@@ -8,8 +8,20 @@
 *{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:14px Inter,system-ui,-apple-system,Segoe UI,sans-serif}button,input,select{font:inherit}button{cursor:pointer;border:0;border-radius:9px;padding:10px 14px;font-weight:650}.app{display:flex;min-height:100vh}.sidebar{width:245px;background:var(--navy);color:white;padding:25px 16px;display:flex;flex-direction:column;gap:25px}.brand{display:flex;align-items:center;gap:11px;padding:0 9px}.logo{height:38px;width:38px;border-radius:12px;background:linear-gradient(145deg,#24c49a,#1684bd);display:grid;place-items:center;font-size:20px}.brand strong{font-size:17px;letter-spacing:.2px}.brand small{display:block;color:#a8bfd4;font-size:11px;margin-top:2px}.nav-label{color:#829bb3;font-size:10px;font-weight:800;letter-spacing:1.2px;padding:0 12px;margin-bottom:-13px}.nav button{display:flex;align-items:center;gap:12px;width:100%;text-align:left;background:transparent;color:#c6d5e3;margin:3px 0;padding:12px;border-radius:9px}.nav button.active,.nav button:hover{background:#ffffff17;color:#fff}.nav .ico{width:20px;text-align:center;font-size:16px}.side-foot{margin-top:auto;color:#92a9bf;font-size:11px;padding:10px}.main{flex:1;min-width:0}.topbar{height:76px;background:white;border-bottom:1px solid var(--line);display:flex;align-items:center;justify-content:space-between;padding:0 34px}.topbar h2{font-size:17px;margin:0}.topbar small{color:var(--muted)}.user{display:flex;align-items:center;gap:10px}.avatar{background:#e3f4ef;color:#168b6a;width:36px;height:36px;border-radius:50%;display:grid;place-items:center;font-weight:800}.content{padding:30px 34px;max-width:1450px;margin:auto}.welcome{display:flex;align-items:center;justify-content:space-between;gap:16px;margin-bottom:24px}.welcome h1{font-size:25px;margin:0 0 5px}.welcome p{margin:0;color:var(--muted)}.primary{background:var(--blue);color:white}.success{background:var(--green);color:white}.light{background:#edf3f8;color:#29435d}.danger{background:#fff0f0;color:var(--red)}.stats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px;margin-bottom:22px}.card{background:white;border:1px solid var(--line);border-radius:14px;padding:19px;box-shadow:var(--shadow)}.stat-top{display:flex;justify-content:space-between;color:var(--muted);font-size:12px}.stat-icon{width:34px;height:34px;border-radius:10px;background:#edf5fc;display:grid;place-items:center}.stat-value{font-size:25px;font-weight:800;margin:13px 0 4px}.stat-note{font-size:11px;color:var(--muted)}.grid2{display:grid;grid-template-columns:1.4fr 1fr;gap:17px}.card h3{margin:0 0 17px;font-size:15px}.table-wrap{overflow:auto}table{width:100%;border-collapse:collapse;white-space:nowrap}th{text-align:left;color:#8190a1;font-size:11px;font-weight:700;padding:11px 9px;border-bottom:1px solid var(--line)}td{padding:13px 9px;border-bottom:1px solid #eff2f6;font-size:12px}tr:last-child td{border-bottom:0}.pill{display:inline-block;padding:5px 8px;border-radius:20px;font-size:10px;font-weight:750}.ok{background:#e6f7f0;color:#13865e}.warn{background:#fff5df;color:#a76b09}.bad{background:#ffeded;color:#c33d48}.muted{color:var(--muted)}.page{display:none}.page.active{display:block}.toolbar{display:flex;gap:10px;align-items:center;justify-content:space-between;margin-bottom:17px;flex-wrap:wrap}.search{padding:11px 13px;border:1px solid var(--line);border-radius:9px;background:white;min-width:230px;outline:none}.form-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:13px}.field label{display:block;font-size:11px;color:#617287;font-weight:700;margin-bottom:6px}.field input,.field select{width:100%;padding:11px;border:1px solid var(--line);border-radius:8px;outline:none;background:white}.field input:focus,.field select:focus{border-color:#4c9bd2}.modal{position:fixed;inset:0;background:#10243b88;display:none;align-items:center;justify-content:center;padding:18px;z-index:5}.modal.open{display:flex}.dialog{background:white;border-radius:15px;padding:24px;width:min(560px,100%);max-height:90vh;overflow:auto;box-shadow:0 20px 60px #0003}.dialog-head{display:flex;justify-content:space-between;align-items:center;margin-bottom:20px}.dialog-head h3{margin:0}.close{background:#eef2f6;padding:7px 10px}.actions{display:flex;justify-content:flex-end;gap:9px;margin-top:20px}.empty{text-align:center;color:var(--muted);padding:30px}.notice{padding:12px 14px;background:#eef7ff;color:#285b85;border-radius:9px;font-size:12px;margin-bottom:15px}.assistant-box{background:linear-gradient(135deg,#10243b,#174f70);color:white;border-radius:15px;padding:22px}.assistant-box p{color:#c3d6e5;line-height:1.6}.assistant-box input{width:100%;padding:12px;border-radius:8px;border:0;margin-top:8px}.answer{background:#ffffff17;padding:13px;border-radius:9px;margin-top:12px;line-height:1.6;white-space:pre-wrap}.mobile-menu{display:none}
 @media(max-width:900px){.sidebar{width:205px}.stats{grid-template-columns:repeat(2,1fr)}.content{padding:23px}.grid2{grid-template-columns:1fr}}
 @media(max-width:650px){.app{display:block}.sidebar{width:100%;padding:12px;gap:10px}.brand{padding:3px}.nav-label,.side-foot{display:none}.nav{display:flex;overflow:auto;gap:4px}.nav button{width:auto;white-space:nowrap;padding:9px;font-size:11px}.nav .ico{display:none}.topbar{height:58px;padding:0 17px}.content{padding:19px 14px}.welcome{align-items:flex-start;flex-direction:column}.stats{gap:9px}.card{padding:14px}.stat-value{font-size:20px}.form-grid{grid-template-columns:1fr}.user small{display:none}}
+
+#authGate{position:fixed;inset:0;background:#f3f6fa;z-index:20;display:grid;place-items:center;padding:20px}
+#authGate .auth-card{width:min(430px,100%);background:#fff;padding:30px;border:1px solid #e5ebf2;border-radius:18px;box-shadow:0 15px 50px #142b4518}
+#authGate h1{margin:0 0 8px;color:#10243b;font-size:25px}#authGate p{color:#718096;line-height:1.55}
+#authGate label{display:block;font-size:12px;font-weight:700;margin:14px 0 6px;color:#526579}
+#authGate input{width:100%;padding:12px;border:1px solid #dce4ec;border-radius:9px}
+#authGate button{width:100%;margin-top:16px;background:#1769aa;color:#fff;padding:13px}
+#authMsg{font-size:12px;margin-top:12px;color:#b33}
+#authGate .auth-note{background:#eef7ff;padding:12px;border-radius:9px;font-size:12px}
+#logoutBtn{background:#edf3f8;color:#29435d;margin-left:12px;padding:8px 10px;font-size:11px}
 </style></head>
-<body><div class="app"><aside class="sidebar"><div class="brand"><div class="logo">✚</div><div><strong>FarmaGestão</strong><small>Controle inteligente</small></div></div><div class="nav-label">MENU PRINCIPAL</div><nav class="nav">
+<body>
+<div id="authGate"><div class="auth-card"><div class="logo" style="margin-bottom:18px">✚</div><h1>FarmaGestão</h1><p>Entre para acessar os dados da Farmelhor.</p><form id="authForm"><label for="authEmail">E-mail autorizado</label><input id="authEmail" type="email" autocomplete="username" required placeholder="seu@email.com"><label for="authPassword">Senha</label><input id="authPassword" type="password" autocomplete="current-password" required placeholder="Sua senha"><button type="submit">Entrar no sistema</button></form><div id="authMsg"></div><div class="auth-note" style="margin-top:18px">Acesso restrito à equipe cadastrada da Farmelhor. O responsável deve criar os usuários no painel do Supabase e vinculá-los à farmácia.</div></div></div>
+<div class="app"><aside class="sidebar"><div class="brand"><div class="logo">✚</div><div><strong>FarmaGestão</strong><small>Controle inteligente</small></div></div><div class="nav-label">MENU PRINCIPAL</div><nav class="nav">
 <button class="active" data-page="dashboard"><span class="ico">▦</span>Visão geral</button><button data-page="products"><span class="ico">▤</span>Produtos e estoque</button><button data-page="sales"><span class="ico">🛒</span>Vendas</button><button data-page="customers"><span class="ico">♙</span>Clientes</button><button data-page="reports"><span class="ico">▥</span>Relatórios</button><button data-page="assistant"><span class="ico">✧</span>Assistente</button>
 </nav><div class="side-foot">Ambiente de demonstração<br>Seus dados ficam neste navegador.</div></aside><main class="main"><header class="topbar"><div><h2 id="pageTitle">Visão geral</h2><small id="today"></small></div><div class="user"><div class="avatar">FG</div><div><b>Administrador</b><br><small>Farmácia demonstrativa</small></div></div></header><div class="content">
 <section class="page active" id="dashboard"><div class="welcome"><div><h1>Bom dia! 👋</h1><p>Acompanhe os principais indicadores da sua farmácia.</p></div><button class="primary" onclick="openSale()">＋ Nova venda</button></div><div class="stats"><div class="card"><div class="stat-top">Vendas registradas <span class="stat-icon">🛒</span></div><div class="stat-value" id="statSales">R$ 0,00</div><div class="stat-note">Total acumulado neste navegador</div></div><div class="card"><div class="stat-top">Produtos cadastrados <span class="stat-icon">▤</span></div><div class="stat-value" id="statProducts">0</div><div class="stat-note">Itens no catálogo</div></div><div class="card"><div class="stat-top">Estoque baixo <span class="stat-icon">⚠️</span></div><div class="stat-value" id="statLow">0</div><div class="stat-note">No limite ou abaixo do mínimo</div></div><div class="card"><div class="stat-top">Próximos do vencimento <span class="stat-icon">⌛</span></div><div class="stat-value" id="statExpiry">0</div><div class="stat-note">Vencem nos próximos 30 dias</div></div></div><div class="grid2"><div class="card"><h3>Produtos com estoque baixo</h3><div class="table-wrap"><table><thead><tr><th>Produto</th><th>Quantidade</th><th>Mínimo</th><th>Status</th></tr></thead><tbody id="lowTable"></tbody></table></div></div><div class="card"><h3>Vencimentos próximos</h3><div id="expiryList"></div></div></div></section>
@@ -58,4 +70,91 @@ function finishSale(){let items=[],total=0,valid=true;document.querySelectorAll(
 function openCustomer(){showModal("Novo cliente",'<form id="customerForm" class="form-grid"><div class="field"><label>Nome *</label><input name="name" required></div><div class="field"><label>Telefone</label><input name="phone"></div><div class="field"><label>E-mail</label><input name="email" type="email"></div></form><div class="actions"><button class="light" onclick="closeModal()">Cancelar</button><button class="primary" onclick="document.getElementById(\'customerForm\').requestSubmit()">Salvar</button></div>');document.getElementById("customerForm").onsubmit=e=>{e.preventDefault();customers.push(Object.fromEntries(new FormData(e.target)));closeModal();save()}}
 function askAssistant(){let q=document.getElementById("ask").value.toLowerCase(),low=products.filter(p=>p.qty<=p.min),exp=products.filter(p=>daysUntil(p.expiry)>=0&&daysUntil(p.expiry)<=30),rev=sales.reduce((a,s)=>a+s.total,0),answer;if(!q.trim()){answer="Digite uma pergunta para começar."}else if(/estoque|repor|baixo/.test(q)){answer=low.length?"Produtos para verificar e repor:\n"+low.map(p=>"• "+p.name+": "+p.qty+" unidades (mínimo "+p.min+")").join("\n"):"Nenhum produto está abaixo do estoque mínimo."}else if(/venc|validade/.test(q)){answer=exp.length?"Produtos que vencem em até 30 dias:\n"+exp.map(p=>"• "+p.name+" — "+fmtDate(p.expiry)).join("\n"):"Não há produtos vencendo nos próximos 30 dias."}else if(/venda|fatur|receita/.test(q)){answer="Foram registradas "+sales.length+" vendas, totalizando "+money(rev)+"."}else if(/lucro|margem/.test(q)){answer="A margem estimada por unidade é preço de venda menos preço de compra. Consulte os custos cadastrados; este protótipo não calcula impostos ou despesas operacionais."}else{answer="Posso responder sobre estoque, produtos próximos do vencimento e vendas. Experimente perguntar: “quais produtos preciso repor?”"}let el=document.getElementById("answer");el.style.display="block";el.textContent=answer}
 document.getElementById("today").textContent=new Date().toLocaleDateString("pt-BR",{weekday:"long",day:"numeric",month:"long",year:"numeric"});renderAll();
+</script>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script>
+const sb = window.supabase.createClient("https://thsresnvjqwhyravwlah.supabase.co","sb_publishable_sz6idAoO76t73ZOvZ4QHVg_Putv_abB",{auth:{persistSession:true,autoRefreshToken:true,detectSessionInUrl:true}});
+const PHARMACY_ID="32ebe2b2-3768-40fa-812f-8ec1f9b1291c";
+let dbReady=false, dbBusy=false;
+const authGate=document.getElementById("authGate");
+document.querySelector(".app").style.display="none";
+async function authStart(){
+ const {data:{session}}=await sb.auth.getSession();
+ if(session){await enterApp(session.user);return}
+ authGate.style.display="grid";
+}
+async function enterApp(user){
+ document.getElementById("authMsg").textContent="Verificando acesso...";
+ const {data:member,error:memberErr}=await sb.from("pharmacy_members").select("role,active").eq("pharmacy_id",PHARMACY_ID).eq("user_id",user.id).maybeSingle();
+ if(memberErr||!member||!member.active){
+  await sb.auth.signOut();
+  document.getElementById("authMsg").textContent="Este usuário ainda não foi autorizado pela administração da Farmelhor.";
+  return;
+ }
+ const {data:pharmacy}=await sb.from("pharmacies").select("name").eq("id",PHARMACY_ID).single();
+ document.querySelector(".app").style.display="flex";authGate.style.display="none";
+ document.querySelector(".side-foot").innerHTML="Conectado ao banco online<br>Farmelhor • acesso "+member.role;
+ document.querySelector(".user").innerHTML='<div class="avatar">FG</div><div><b>'+esc(user.email||"Equipe")+'</b><br><small>'+esc(pharmacy?.name||"Farmelhor")+'</small></div><button id="logoutBtn">Sair</button>';
+ document.getElementById("logoutBtn").onclick=async()=>{await sb.auth.signOut();location.reload()};
+ await loadDatabase();
+}
+document.getElementById("authForm").addEventListener("submit",async e=>{
+ e.preventDefault();const msg=document.getElementById("authMsg");msg.textContent="Entrando...";
+ const {data,error}=await sb.auth.signInWithPassword({email:document.getElementById("authEmail").value.trim(),password:document.getElementById("authPassword").value});
+ if(error){msg.textContent="Não foi possível entrar. Confira o e-mail e a senha.";return}
+ await enterApp(data.user);
+});
+async function loadDatabase(){
+ if(dbBusy)return;dbBusy=true;
+ try{
+  const [pr,lo,cu,sa]=await Promise.all([
+   sb.from("products").select("*").eq("pharmacy_id",PHARMACY_ID).eq("active",true).order("name"),
+   sb.from("product_lots").select("*").eq("pharmacy_id",PHARMACY_ID).order("expires_on"),
+   sb.from("customers").select("*").eq("pharmacy_id",PHARMACY_ID).order("name"),
+   sb.from("sales").select("*,sale_items(*)").eq("pharmacy_id",PHARMACY_ID).order("created_at",{ascending:false})
+  ]);
+  for(const r of [pr,lo,cu,sa])if(r.error)throw r.error;
+  products=pr.data.map(p=>{const lots=lo.data.filter(l=>l.product_id===p.id);return {id:p.id,name:p.name,category:p.category,price:Number(p.sale_price),cost:Number(p.purchase_price),qty:lots.reduce((a,l)=>a+l.quantity,0),min:p.minimum_stock,expiry:lots.filter(l=>l.expires_on).map(l=>l.expires_on).sort()[0]||"",lotIds:lots.map(l=>l.id)}});
+  customers=cu.data.map(c=>({id:c.id,name:c.name,phone:c.phone||"",email:c.email||""}));
+  sales=sa.data.map(s=>({id:s.id,date:s.created_at.slice(0,10),payment:({pix:"Pix",cash:"Dinheiro",debit:"Cartão de débito",credit:"Cartão de crédito",other:"Outro"})[s.payment_method]||s.payment_method,total:Number(s.total),items:(s.sale_items||[]).map(i=>({id:i.product_id,name:i.product_name,qty:i.quantity,price:Number(i.unit_price)}))}));
+  dbReady=true;renderAll();
+ }catch(err){console.error(err);alert("Falha ao carregar dados do banco. O sistema não salvou alterações locais. Atualize a página e confira as permissões do Supabase.");}
+ finally{dbBusy=false}
+}
+async function save(){
+ if(!dbReady)return;
+ try{
+  for(const p of products){
+   const {error}=await sb.from("products").upsert({id:p.id,pharmacy_id:PHARMACY_ID,name:p.name,category:p.category,sale_price:p.price,purchase_price:p.cost,minimum_stock:p.min,active:true,updated_at:new Date().toISOString()});
+   if(error)throw error;
+   let lotId=p.lotIds?.[0]||crypto.randomUUID();
+   const {error:lotErr}=await sb.from("product_lots").upsert({id:lotId,pharmacy_id:PHARMACY_ID,product_id:p.id,lot_number:"LOTE-INICIAL",expires_on:p.expiry||null,quantity:p.qty});
+   if(lotErr)throw lotErr;
+   p.lotIds=[lotId];
+  }
+  for(const c of customers){
+   const {error}=await sb.from("customers").upsert({id:c.id,pharmacy_id:PHARMACY_ID,name:c.name,phone:c.phone||null,email:c.email||null});
+   if(error)throw error;
+  }
+  renderAll();
+ }catch(err){console.error(err);alert("Não foi possível salvar no banco. Confira sua permissão e tente novamente.");await loadDatabase()}
+}
+async function removeProduct(id){
+ const p=products.find(x=>x.id===id);if(!p||!confirm("Excluir "+p.name+"?"))return;
+ const {error}=await sb.from("products").delete().eq("id",id).eq("pharmacy_id",PHARMACY_ID);
+ if(error){alert("Não foi possível excluir: "+error.message);return}
+ products=products.filter(x=>x.id!==id);await loadDatabase();
+}
+async function finishSale(){
+ const grouped={};let valid=true;
+ document.querySelectorAll(".sale-product").forEach(sel=>{const q=+(document.querySelector('.sale-qty[data-line="'+sel.dataset.line+'"]')?.value||0);if(q<1)valid=false;grouped[sel.value]=(grouped[sel.value]||0)+q});
+ const items=Object.entries(grouped).map(([product_id,quantity])=>({product_id,quantity}));
+ for(const item of items){const p=products.find(x=>x.id===item.product_id);if(!p||item.quantity>p.qty)valid=false}
+ if(!valid||!items.length){alert("Confira as quantidades e o estoque disponível.");return}
+ const paymentValue=document.querySelector('#saleForm [name="payment"]').value;
+ const payment=({"Pix":"pix","Dinheiro":"cash","Cartão de débito":"debit","Cartão de crédito":"credit"})[paymentValue]||"other";
+ const {error}=await sb.rpc("register_sale",{p_pharmacy_id:PHARMACY_ID,p_payment_method:payment,p_items:items,p_customer_id:null});
+ if(error){alert("Venda não registrada: "+error.message);return}
+ closeModal();lineNum=0;await loadDatabase();go("sales");
+}
 </script></body></html>

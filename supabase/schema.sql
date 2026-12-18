@@ -4,6 +4,10 @@
 
 create extension if not exists pgcrypto;
 
+create schema if not exists private;
+revoke all on schema private from public, anon;
+grant usage on schema private to authenticated;
+
 create table if not exists public.pharmacies (
   id uuid primary key default gen_random_uuid(),
   name text not null,
@@ -105,17 +109,17 @@ create index if not exists lots_pharmacy_expiry_idx on public.product_lots(pharm
 create index if not exists sales_pharmacy_date_idx on public.sales(pharmacy_id,created_at desc);
 create index if not exists movements_pharmacy_date_idx on public.stock_movements(pharmacy_id,created_at desc);
 
-create or replace function public.is_pharmacy_member(p_pharmacy_id uuid)
+create or replace function private.is_pharmacy_member(p_pharmacy_id uuid)
 returns boolean language sql stable security definer
-set search_path = public
-as $$
+set search_path = ''
+as $
   select exists (
     select 1 from public.pharmacy_members m
     where m.pharmacy_id = p_pharmacy_id and m.user_id = auth.uid() and m.active
   );
 $$;
 
-create or replace function public.has_pharmacy_role(p_pharmacy_id uuid, p_roles text[])
+create or replace function private.has_pharmacy_role(p_pharmacy_id uuid, p_roles text[])
 returns boolean language sql stable security definer
 set search_path = public
 as $$
@@ -137,40 +141,40 @@ alter table public.stock_movements enable row level security;
 alter table public.audit_logs enable row level security;
 
 drop policy if exists "members read pharmacy" on public.pharmacies;
-create policy "members read pharmacy" on public.pharmacies for select using (public.is_pharmacy_member(id));
+create policy "members read pharmacy" on public.pharmacies for select using (private.is_pharmacy_member(id));
 drop policy if exists "members read own membership" on public.pharmacy_members;
-create policy "members read own membership" on public.pharmacy_members for select using (user_id = auth.uid() or public.has_pharmacy_role(pharmacy_id,array['owner','manager']));
+create policy "members read own membership" on public.pharmacy_members for select using (user_id = auth.uid() or private.has_pharmacy_role(pharmacy_id,array['owner','manager']));
 drop policy if exists "members read products" on public.products;
-create policy "members read products" on public.products for select using (public.is_pharmacy_member(pharmacy_id));
+create policy "members read products" on public.products for select using (private.is_pharmacy_member(pharmacy_id));
 drop policy if exists "managers edit products" on public.products;
-create policy "managers edit products" on public.products for all using (public.has_pharmacy_role(pharmacy_id,array['owner','manager','pharmacist','stock'])) with check (public.has_pharmacy_role(pharmacy_id,array['owner','manager','pharmacist','stock']));
+create policy "managers edit products" on public.products for all using (private.has_pharmacy_role(pharmacy_id,array['owner','manager','pharmacist','stock'])) with check (private.has_pharmacy_role(pharmacy_id,array['owner','manager','pharmacist','stock']));
 drop policy if exists "members read lots" on public.product_lots;
-create policy "members read lots" on public.product_lots for select using (public.is_pharmacy_member(pharmacy_id));
+create policy "members read lots" on public.product_lots for select using (private.is_pharmacy_member(pharmacy_id));
 drop policy if exists "stock roles manage lots" on public.product_lots;
-create policy "stock roles manage lots" on public.product_lots for all using (public.has_pharmacy_role(pharmacy_id,array['owner','manager','pharmacist','stock'])) with check (public.has_pharmacy_role(pharmacy_id,array['owner','manager','pharmacist','stock']));
+create policy "stock roles manage lots" on public.product_lots for all using (private.has_pharmacy_role(pharmacy_id,array['owner','manager','pharmacist','stock'])) with check (private.has_pharmacy_role(pharmacy_id,array['owner','manager','pharmacist','stock']));
 drop policy if exists "members read customers" on public.customers;
-create policy "members read customers" on public.customers for select using (public.is_pharmacy_member(pharmacy_id));
+create policy "members read customers" on public.customers for select using (private.is_pharmacy_member(pharmacy_id));
 drop policy if exists "staff manage customers" on public.customers;
-create policy "staff manage customers" on public.customers for all using (public.has_pharmacy_role(pharmacy_id,array['owner','manager','pharmacist','cashier'])) with check (public.has_pharmacy_role(pharmacy_id,array['owner','manager','pharmacist','cashier']));
+create policy "staff manage customers" on public.customers for all using (private.has_pharmacy_role(pharmacy_id,array['owner','manager','pharmacist','cashier'])) with check (private.has_pharmacy_role(pharmacy_id,array['owner','manager','pharmacist','cashier']));
 drop policy if exists "members read sales" on public.sales;
-create policy "members read sales" on public.sales for select using (public.is_pharmacy_member(pharmacy_id));
+create policy "members read sales" on public.sales for select using (private.is_pharmacy_member(pharmacy_id));
 drop policy if exists "members read sale items" on public.sale_items;
-create policy "members read sale items" on public.sale_items for select using (exists(select 1 from public.sales s where s.id = sale_id and public.is_pharmacy_member(s.pharmacy_id)));
+create policy "members read sale items" on public.sale_items for select using (exists(select 1 from public.sales s where s.id = sale_id and private.is_pharmacy_member(s.pharmacy_id)));
 drop policy if exists "members read movements" on public.stock_movements;
-create policy "members read movements" on public.stock_movements for select using (public.is_pharmacy_member(pharmacy_id));
+create policy "members read movements" on public.stock_movements for select using (private.is_pharmacy_member(pharmacy_id));
 drop policy if exists "members read audit" on public.audit_logs;
-create policy "members read audit" on public.audit_logs for select using (public.has_pharmacy_role(pharmacy_id,array['owner','manager']));
+create policy "members read audit" on public.audit_logs for select using (private.has_pharmacy_role(pharmacy_id,array['owner','manager']));
 
 
 drop policy if exists "cashiers create sales" on public.sales;
 create policy "cashiers create sales" on public.sales for insert
-with check (sold_by = auth.uid() and public.has_pharmacy_role(pharmacy_id,array['owner','manager','pharmacist','cashier']));
+with check (sold_by = auth.uid() and private.has_pharmacy_role(pharmacy_id,array['owner','manager','pharmacist','cashier']));
 drop policy if exists "cashiers create sale items" on public.sale_items;
 create policy "cashiers create sale items" on public.sale_items for insert
-with check (exists(select 1 from public.sales s where s.id = sale_id and s.sold_by = auth.uid() and public.has_pharmacy_role(s.pharmacy_id,array['owner','manager','pharmacist','cashier'])));
+with check (exists(select 1 from public.sales s where s.id = sale_id and s.sold_by = auth.uid() and private.has_pharmacy_role(s.pharmacy_id,array['owner','manager','pharmacist','cashier'])));
 drop policy if exists "staff create stock movements" on public.stock_movements;
 create policy "staff create stock movements" on public.stock_movements for insert
-with check (user_id = auth.uid() and public.has_pharmacy_role(pharmacy_id,array['owner','manager','pharmacist','cashier','stock']));
+with check (user_id = auth.uid() and private.has_pharmacy_role(pharmacy_id,array['owner','manager','pharmacist','cashier','stock']));
 
 -- Venda atômica: valida usuário, estoque e preço no servidor, reduz estoque e grava histórico.
 create or replace function public.register_sale(
@@ -189,7 +193,7 @@ declare
   v_product public.products%rowtype;
   v_qty integer;
 begin
-  if not public.has_pharmacy_role(p_pharmacy_id,array['owner','manager','pharmacist','cashier']) then
+  if not private.has_pharmacy_role(p_pharmacy_id,array['owner','manager','pharmacist','cashier']) then
     raise exception 'Usuário sem permissão para registrar vendas.';
   end if;
   if p_payment_method not in ('pix','cash','debit','credit','other') then
@@ -251,9 +255,19 @@ begin
 end;
 $$;
 
-grant execute on function public.is_pharmacy_member(uuid) to authenticated;
-grant execute on function public.has_pharmacy_role(uuid,text[]) to authenticated;
+revoke all on function private.is_pharmacy_member(uuid) from public, anon;
+revoke all on function private.has_pharmacy_role(uuid,text[]) from public, anon;
+grant execute on function private.is_pharmacy_member(uuid) to authenticated;
+grant execute on function private.has_pharmacy_role(uuid,text[]) to authenticated;
 grant execute on function public.register_sale(uuid,text,jsonb,uuid) to authenticated;
+
+drop policy if exists "staff create audit logs" on public.audit_logs;
+create policy "staff create audit logs" on public.audit_logs for insert to authenticated
+with check (user_id = (select auth.uid()) and private.has_pharmacy_role(pharmacy_id,array['owner','manager','pharmacist','cashier','stock']));
+
+insert into public.pharmacies(name)
+select 'Farmelhor'
+where not exists (select 1 from public.pharmacies where name='Farmelhor');
 
 -- Setup inicial:
 -- 1) Crie o usuário responsável em Authentication > Users.

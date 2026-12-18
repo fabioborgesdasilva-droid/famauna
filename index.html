@@ -20,7 +20,7 @@
 #logoutBtn{background:#edf3f8;color:#29435d;margin-left:12px;padding:8px 10px;font-size:11px}
 </style></head>
 <body>
-<div id="authGate"><div class="auth-card"><div class="logo" style="margin-bottom:18px">✚</div><h1>FarmaGestão</h1><p>Entre para acessar os dados da Farmelhor.</p><form id="authForm"><label for="authEmail">E-mail autorizado</label><input id="authEmail" type="email" autocomplete="username" required placeholder="seu@email.com"><label for="authPassword">Senha</label><input id="authPassword" type="password" autocomplete="current-password" required placeholder="Sua senha"><button type="submit">Entrar no sistema</button></form><div id="authMsg"></div><div class="auth-note" style="margin-top:18px">Acesso restrito à equipe cadastrada da Farmelhor. O responsável deve criar os usuários no painel do Supabase e vinculá-los à farmácia.</div></div></div>
+<div id="authGate"><div class="auth-card"><div class="logo" style="margin-bottom:18px">✚</div><h1>FarmaGestão</h1><p>Entre para acessar os dados da Farmelhor.</p><form id="authForm"><label for="authEmail">E-mail autorizado</label><input id="authEmail" type="email" autocomplete="username" required placeholder="seu@email.com"><label for="authPassword">Senha</label><input id="authPassword" type="password" autocomplete="current-password" required placeholder="Sua senha"><button type="submit">Entrar no sistema</button></form><button type="button" id="forgotPasswordBtn" style="background:#edf3f8;color:#29435d;margin-top:8px">Esqueci minha senha</button><form id="newPasswordForm" style="display:none;margin-top:18px"><label for="newPassword">Nova senha</label><input id="newPassword" type="password" minlength="8" autocomplete="new-password" required placeholder="Crie uma senha com 8 caracteres ou mais"><button type="submit">Salvar nova senha</button></form><div id="authMsg"></div><div class="auth-note" style="margin-top:18px">Acesso restrito à equipe cadastrada da Farmelhor. O responsável deve criar os usuários no painel do Supabase e vinculá-los à farmácia.</div></div></div>
 <div class="app"><aside class="sidebar"><div class="brand"><div class="logo">✚</div><div><strong>FarmaGestão</strong><small>Controle inteligente</small></div></div><div class="nav-label">MENU PRINCIPAL</div><nav class="nav">
 <button class="active" data-page="dashboard"><span class="ico">▦</span>Visão geral</button><button data-page="products"><span class="ico">▤</span>Produtos e estoque</button><button data-page="sales"><span class="ico">🛒</span>Vendas</button><button data-page="customers"><span class="ico">♙</span>Clientes</button><button data-page="reports"><span class="ico">▥</span>Relatórios</button><button data-page="assistant"><span class="ico">✧</span>Assistente</button>
 </nav><div class="side-foot">Ambiente de demonstração<br>Seus dados ficam neste navegador.</div></aside><main class="main"><header class="topbar"><div><h2 id="pageTitle">Visão geral</h2><small id="today"></small></div><div class="user"><div class="avatar">FG</div><div><b>Administrador</b><br><small>Farmácia demonstrativa</small></div></div></header><div class="content">
@@ -98,6 +98,32 @@ async function enterApp(user){
  document.getElementById("logoutBtn").onclick=async()=>{await sb.auth.signOut();location.reload()};
  await loadDatabase();
 }
+document.getElementById("forgotPasswordBtn").addEventListener("click",async()=>{
+ const email=document.getElementById("authEmail").value.trim(),msg=document.getElementById("authMsg");
+ if(!email){msg.textContent="Digite seu e-mail acima e clique novamente.";return}
+ msg.textContent="Enviando link de recuperação...";
+ const {error}=await sb.auth.resetPasswordForEmail(email,{redirectTo:location.origin+location.pathname});
+ msg.textContent=error?"Não foi possível enviar. Confira as configurações de URL de redirecionamento no Supabase.": "Se o e-mail estiver cadastrado, você receberá um link para criar uma nova senha. Confira sua caixa de entrada e o spam.";
+});
+sb.auth.onAuthStateChange((event,session)=>{
+ if(event==="PASSWORD_RECOVERY"){
+  document.getElementById("newPasswordForm").style.display="block";
+  document.getElementById("authForm").style.display="none";
+  document.getElementById("forgotPasswordBtn").style.display="none";
+  document.getElementById("authMsg").textContent="Crie sua nova senha para a Farmelhor.";
+ }
+});
+document.getElementById("newPasswordForm").addEventListener("submit",async e=>{
+ e.preventDefault();const msg=document.getElementById("authMsg"),password=document.getElementById("newPassword").value;
+ msg.textContent="Atualizando senha...";
+ const {error}=await sb.auth.updateUser({password});
+ if(error){msg.textContent="Não foi possível atualizar a senha: "+error.message;return}
+ msg.textContent="Senha atualizada! Agora entre com sua nova senha.";
+ document.getElementById("newPasswordForm").style.display="none";
+ document.getElementById("authForm").style.display="block";
+ document.getElementById("forgotPasswordBtn").style.display="block";
+ document.getElementById("authPassword").value="";
+});
 document.getElementById("authForm").addEventListener("submit",async e=>{
  e.preventDefault();const msg=document.getElementById("authMsg");msg.textContent="Entrando...";
  const {data,error}=await sb.auth.signInWithPassword({email:document.getElementById("authEmail").value.trim(),password:document.getElementById("authPassword").value});

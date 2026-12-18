@@ -161,6 +161,17 @@ create policy "members read movements" on public.stock_movements for select usin
 drop policy if exists "members read audit" on public.audit_logs;
 create policy "members read audit" on public.audit_logs for select using (public.has_pharmacy_role(pharmacy_id,array['owner','manager']));
 
+
+drop policy if exists "cashiers create sales" on public.sales;
+create policy "cashiers create sales" on public.sales for insert
+with check (sold_by = auth.uid() and public.has_pharmacy_role(pharmacy_id,array['owner','manager','pharmacist','cashier']));
+drop policy if exists "cashiers create sale items" on public.sale_items;
+create policy "cashiers create sale items" on public.sale_items for insert
+with check (exists(select 1 from public.sales s where s.id = sale_id and s.sold_by = auth.uid() and public.has_pharmacy_role(s.pharmacy_id,array['owner','manager','pharmacist','cashier'])));
+drop policy if exists "staff create stock movements" on public.stock_movements;
+create policy "staff create stock movements" on public.stock_movements for insert
+with check (user_id = auth.uid() and public.has_pharmacy_role(pharmacy_id,array['owner','manager','pharmacist','cashier','stock']));
+
 -- Venda atômica: valida usuário, estoque e preço no servidor, reduz estoque e grava histórico.
 create or replace function public.register_sale(
   p_pharmacy_id uuid,

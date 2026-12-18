@@ -1,31 +1,54 @@
 # FarmaGestão — Farmelhor
 
-Aplicação em desenvolvimento para gestão interna de farmácia.
+Painel web em desenvolvimento para gestão interna da Farmelhor, com banco Supabase exclusivo.
 
-## Situação atual
-O `index.html` continua sendo um protótipo local, com armazenamento no navegador. **Não use para vendas, estoque ou dados reais.** A interface ainda não está conectada ao banco online.
+## O que já está conectado
+- Projeto Supabase próprio: `Farmelhor` (região São Paulo, Brasil).
+- Banco com tabelas de farmácia, usuários, produtos, lotes/validade, clientes, vendas, itens, movimentações e auditoria.
+- Row Level Security (RLS) habilitada nas tabelas.
+- Login por e-mail e senha no painel.
+- Leitura e gravação online de produtos, clientes e estoque.
+- Registro de vendas por função transacional no banco, com baixa por lote FEFO e bloqueio de lote vencido.
+- Helpers de autorização movidos para schema privado; advisor de segurança consultado sem alertas restantes.
 
-## Fundação de banco de dados
-`supabase/schema.sql` contém uma estrutura inicial para:
-- farmácia e usuários com papéis;
-- produtos, lotes e validades;
-- clientes;
-- vendas e itens;
-- movimentações de estoque;
-- trilha de auditoria;
-- políticas iniciais de acesso (RLS);
-- função transacional de venda, com baixa por lote e bloqueio de lote vencido.
+## Publicação e configuração do primeiro usuário
 
-## Próxima configuração
-1. Criar um projeto Supabase exclusivo para a Farmelhor. Não reutilizar chaves de outros sistemas.
-2. Executar `supabase/schema.sql` no SQL Editor.
-3. Criar o usuário responsável em Authentication > Users.
-4. Usar os comandos comentados no fim do SQL para criar a farmácia e associar o usuário como `owner`.
-5. Só depois conectar a interface com a URL e a chave pública do Supabase. **Nunca publicar a chave `service_role` no navegador ou no GitHub.**
+O front-end está em `index.html` e usa a chave pública (publishable) do projeto. Nenhuma chave `service_role` ou segredo administrativo deve ser colocado no navegador ou neste repositório.
 
-## Ainda não pronto para operação
-A interface ainda não tem login Supabase nem leitura/gravação online. Também faltam gestão de funcionários, fluxos completos de entrada/devolução/perda, backup configurado, testes automatizados e revisão de segurança.
+Para liberar o primeiro acesso, um responsável da Farmelhor deve:
 
-Emissão fiscal/NFC-e, integração com sistemas oficiais e regras para medicamentos sujeitos a controle especial exigem fornecedores, credenciais e validação regulatória/contábil. Não estão habilitadas por este projeto.
+1. Abrir o projeto [Farmelhor no Supabase](https://supabase.com/dashboard/project/thsresnvjqwhyravwlah).
+2. Entrar em **Authentication → Users → Add user** e criar o usuário do responsável, com e-mail e senha definidos pelo próprio responsável.
+3. No **SQL Editor**, executar o comando abaixo, substituindo o e-mail pelo mesmo e-mail cadastrado no passo anterior:
 
-Não inserir dados pessoais de clientes/pacientes nem usar para operação real até concluir integração, testes e validação com o responsável técnico e contador.
+```sql
+insert into public.pharmacy_members (pharmacy_id, user_id, role, active)
+select
+  '32ebe2b2-3768-40fa-812f-8ec1f9b1291c'::uuid,
+  id,
+  'owner',
+  true
+from auth.users
+where lower(email) = lower('EMAIL_DO_RESPONSAVEL')
+on conflict (pharmacy_id, user_id)
+do update set role = 'owner', active = true;
+```
+
+4. Abrir o site publicado pelo GitHub Pages e entrar com esse e-mail e senha.
+5. Criar usuários adicionais em Authentication → Users e vinculá-los à Farmelhor em `pharmacy_members`, atribuindo somente o papel necessário.
+
+**Não compartilhe senha, chave secreta ou chave service_role no chat, no GitHub ou no navegador.**
+
+## Limitações que ainda impedem uso comercial
+
+A conexão e a estrutura foram implementadas, mas ainda não foi possível fazer um teste ponta a ponta com uma conta real autorizada. Portanto, o sistema **não deve ser usado ainda para operar uma farmácia**.
+
+Antes de uso real, é necessário:
+- criar e vincular o usuário responsável;
+- testar login, permissões, cadastro/edição, estoque, validade, venda e relatórios com dados fictícios;
+- implementar gestão de funcionários e fluxo completo de múltiplos lotes, entradas, devoluções, perdas e inventário;
+- configurar backup e monitoramento;
+- revisar privacidade/LGPD e validar com o farmacêutico responsável e contador;
+- integrar e homologar emissão fiscal (NFC-e/SAT, conforme aplicável) com fornecedor habilitado.
+
+O assistente atual é baseado em regras locais, não em uma IA conectada. O painel não substitui sistema fiscal, prescrição, dispensação regulamentada nem controles oficiais de medicamentos sujeitos a controle especial. Não inserir dados pessoais de pacientes/clientes reais durante os testes.
